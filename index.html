@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIC Connect | Attendance, Circulars & Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#12263f;--ink-2:#1b3554;--teal:#0b5d6b;--teal-d:#08434e;--teal-tint:#e3f0f1;--turmeric:#e0a21b;
+ --paper:#f2f5f8;--surface:#fff;--text:#1c2a3b;--muted:#586879;--line:#dce3ea;--line-2:#eaeff4;
+ --green:#16734f;--green-tint:#e4f3ec;--red:#b3403b;--red-tint:#fbeceb;--amber-tint:#fdf3dc;--amber:#8a5a0a;
+ --r:12px;--shadow:0 1px 2px rgba(18,38,63,.06),0 6px 20px rgba(18,38,63,.06);
+ --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+ --sans:"Public Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ --topbar:64px;
+}
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden}
+body{min-width:0;background:var(--paper);font-family:var(--sans);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #f0b92f;outline-offset:2px;border-radius:6px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Top bar */
+.topbar{height:var(--topbar);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 clamp(12px,2vw,28px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.5px;position:relative;flex:none}
+.logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--turmeric);border:2px solid var(--surface)}
+.brand strong{display:block;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.3px;color:var(--ink);line-height:1.15}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions button{background:var(--teal-tint);color:var(--teal-d);border:0;border-radius:9px;padding:9px 14px;font-weight:600}
+.top-actions button:hover{background:#d3e7e9}
+
+/* Layout + sidebar */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);width:100%;max-width:100%;min-height:calc(100vh - var(--topbar))}
+.layout.menu-collapsed{grid-template-columns:72px minmax(0,1fr)}
+aside{background:var(--ink);color:#c5d1df;padding:18px 12px;min-width:0;overflow:hidden;position:sticky;top:var(--topbar);height:calc(100vh - var(--topbar));overflow-y:auto;transition:padding .2s ease}
+.nav-toggle{width:100%;display:flex;align-items:center;gap:10px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:13px;padding:11px 12px;margin-bottom:8px;text-align:left}
+.nav-toggle:hover{background:rgba(255,255,255,.14)}
+.nav-toggle .chev{margin-left:auto;transition:transform .2s}
+.nav-label{font-size:12px;font-weight:600;color:#8ba0b8;padding:14px 12px 8px}
+.nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:11px 12px;border:0;background:transparent;color:#c5d1df;border-radius:10px;margin:2px 0;font-weight:500;position:relative;transition:background .15s,color .15s}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+.nav button.active::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--turmeric)}
+.nav .ico{width:20px;height:20px;display:grid;place-items:center;flex:none}
+aside.collapsed{padding:14px 9px}
+aside.collapsed .nav-label{display:none}
+aside.collapsed .nav-toggle{justify-content:center;padding:11px 5px}
+aside.collapsed .nav-toggle .menu-word,aside.collapsed .nav-toggle .chev,aside.collapsed .nav button .nav-text{display:none}
+aside.collapsed .nav button{justify-content:center;padding:13px 5px}
+aside.collapsed .nav button.active::before{left:-9px}
+
+main{min-width:0;width:100%;max-width:1480px;margin:0 auto;padding:clamp(14px,2.2vw,32px)}
+
+/* Home hero */
+.welcome{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--ink) 0%,var(--teal-d) 62%,var(--teal) 100%);border-radius:16px;color:#fff;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;box-shadow:var(--shadow)}
+.welcome::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48%;background:radial-gradient(circle,var(--turmeric) 1.8px,transparent 2.4px) 0 0/24px 24px,radial-gradient(circle,rgba(255,255,255,.55) 1.4px,transparent 2px) 12px 12px/24px 24px;opacity:.38;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.welcome>*{position:relative;z-index:1}
+.eyebrow{font-size:13px;color:#f3cd78;font-weight:600}
+.welcome h1{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.15;margin:8px 0 10px;letter-spacing:-.2px}
+.welcome p{margin:0;color:#dbe8ee;max-width:620px;line-height:1.6;font-size:15px}
+.welcome-mark{width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;flex:none;color:#fff}
+.welcome-mark svg.i{width:34px;height:34px;stroke-width:1.5}
+
+/* Section heads */
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin:34px 0 14px;gap:12px}
+.section-head h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:0;color:var(--ink)}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+/* Quick access */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.grid>.quick{grid-column:span 3}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.quick{cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.quick .symbol{grid-row:span 2;width:46px;height:46px;border-radius:12px;background:var(--teal-tint);color:var(--teal);display:grid;place-items:center;transition:background .15s,color .15s}
+.quick .symbol svg.i{width:22px;height:22px}
+.quick h3{margin:2px 0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+.quick p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.quick:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.quick:hover .symbol{background:var(--teal);color:#fff}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:16px 20px}
+.stat small{color:var(--muted);display:block;font-size:13px}
+.stat strong{font-family:var(--serif);font-size:30px;font-weight:600;display:block;margin-top:2px;color:var(--ink);line-height:1.2}
+.stat .symbol{color:var(--teal);opacity:.85}
+.stat .symbol svg.i{width:26px;height:26px}
+
+/* Panels, toolbar, buttons */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.field{border:1px solid #c9d4df;background:#fff;border-radius:9px;padding:10px 12px;color:var(--text);min-height:42px}
+.field:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,93,107,.18)}
+.search{flex:1;min-width:220px}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:600;background:var(--teal);color:#fff;transition:background .15s;min-height:40px}
+.btn:hover{background:var(--teal-d)}
+.btn.secondary{background:var(--teal-tint);color:var(--teal-d)}
+.btn.secondary:hover{background:#cfe5e7}
+.btn.outline{background:#fff;color:var(--teal);border:1px solid #b5ccd0}
+.btn.dark{background:var(--ink)}
+.btn.gold{background:var(--turmeric);color:#2a2008}
+
+/* Tables */
+.table-wrap{overflow:auto;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line-2);font-size:13.5px;vertical-align:middle}
+th{font-size:12.5px;font-weight:600;color:var(--muted);background:#f6f8fa;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:hover td{background:#f8fbfb}
+tbody tr:last-child td{border-bottom:0}
+td strong{font-size:14px;font-weight:600;color:var(--ink)}
+.sub{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--green-tint);color:var(--green);font-size:12px;font-weight:600}
+.pill.archive{background:#edf0f3;color:#5a6877}
+.pill.demo{background:var(--amber-tint);color:var(--amber)}
+.doc-title{display:flex;gap:12px;align-items:center}
+.pdf{min-width:38px;width:38px;height:42px;border-radius:8px;background:var(--red-tint);color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.3px;flex:none}
+.pdf.t-ppt{background:#fdeee0;color:#b4560f}
+.pdf.t-web{background:var(--teal-tint);color:var(--teal-d)}
+
+/* Notices + pages */
+.notice{background:var(--amber-tint);border:1px solid #f0dca9;border-left:4px solid var(--turmeric);border-radius:10px;padding:14px 16px;color:#5d4410;font-size:13.5px;line-height:1.55}
+.page{display:none}.page.active{display:block}
+.hero-small{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hero-small h1{margin:0 0 6px;font-family:var(--serif);font-size:clamp(25px,3vw,32px);font-weight:600;color:var(--ink);line-height:1.2}
+.hero-small p{margin:0;color:var(--muted);font-size:14.5px;max-width:720px}
+.page .notice+.doc-grid,.page .hero-small+.notice+.doc-grid{margin-top:16px}
+.page .hero-small+.notice,.page .hero-small+.panel{margin-top:0}
+.page .hero-small+.doc-grid{margin-top:0}
+.page .notice+.section-head{margin-top:26px}
+
+/* Document cards */
+.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.doc-card{display:flex;gap:16px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.doc-card:hover{border-color:#b5ccd0;box-shadow:var(--shadow)}
+.doc-card h3{font-size:15px;font-weight:700;margin:0 0 5px;color:var(--ink)}
+.doc-card p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.doc-card .actions{display:flex;gap:8px;flex-wrap:wrap}
+.doc-card .btn{font-size:13px;padding:8px 14px;min-height:36px}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%}
+.form-group.full{grid-column:1/-1}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+.hidden{display:none!important}
+
+/* Live updates */
+.updates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.update-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--turmeric);border-radius:0 var(--r) var(--r) 0;padding:16px 18px;min-width:0}
+.update-card h3{font-size:15px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.update-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:6px 0 8px}
+.update-meta{font-size:12px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.update-card a{font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+.update-card a:hover{text-decoration:underline}
+.update-status{font-size:13px;color:var(--muted)}
+.section-head>.update-status{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.panel.update-status{border-style:dashed;text-align:center;padding:26px 18px;grid-column:1/-1}
+
+/* Footer, modal, toast */
+.footer{margin-top:40px;padding:20px 4px;color:#6b7b8e;font-size:12.5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,38,63,.55);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 24px 64px rgba(18,38,63,.3);animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:0;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink)}
+.modal p{line-height:1.7}
+.close{border:0;background:#edf1f5;border-radius:8px;padding:8px 12px;font-weight:600}
+.close:hover{background:#dfe6ed}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:30}
+.mobile-menu{display:none}
+
+/* Responsive */
+@media(max-width:900px){
+ .layout,.layout.menu-collapsed{grid-template-columns:1fr}
+ aside{display:none;position:relative;top:auto;height:auto;width:100%;border-bottom:1px solid var(--ink-2);padding:12px 14px;overflow:visible}
+ aside.mobile-open{display:block}
+ .nav button.active::before{left:-14px}
+ .layout.menu-collapsed aside{width:100%}
+ aside.collapsed{padding:12px 14px}
+ aside.collapsed .nav-label{display:block}
+ aside.collapsed .nav-toggle{justify-content:flex-start;padding:11px 12px}
+ aside.collapsed .nav-toggle .menu-word,aside.collapsed .nav-toggle .chev,aside.collapsed .nav button .nav-text{display:inline}
+ aside.collapsed .nav button{justify-content:flex-start;padding:11px 12px}
+ .mobile-menu{display:inline-flex;align-items:center}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid>.quick:nth-child(n){grid-column:span 1}
+ .grid>.quick:last-child{grid-column:1/-1}
+ .stats{grid-template-columns:1fr 1fr}
+ .updates-grid{grid-template-columns:1fr}
+ .welcome{padding:28px 26px}
+}
+@media(max-width:560px){
+ :root{--topbar:60px}
+ .topbar{height:60px}
+ .brand small{display:none}
+ .top-actions button:not(.mobile-menu){display:none}
+ .mobile-menu{display:inline-flex!important}
+ main{padding:12px}
+ .welcome{padding:24px 20px}
+ .welcome-mark{display:none}
+ .welcome::after{width:70%;opacity:.28}
+ .grid,.stats,.doc-grid,.form-grid,.updates-grid{grid-template-columns:1fr}
+ .grid>.quick:nth-child(n){grid-column:1/-1}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .footer{flex-direction:column}
+ .toolbar>*{width:100%}
+ .search{min-width:0}
+ .doc-card{padding:16px}
+ .modal{padding:18px}
+}
+/* Attendance guidelines content */
+.g-wrap{display:grid;gap:16px;margin-top:20px}
+.g-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.g-card h2{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.g-card h2 .num{width:32px;height:32px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--sans);font-size:15px;font-weight:700;flex:none}
+.g-card h3{font-size:15px;font-weight:700;color:var(--teal-d);margin:18px 0 8px}
+.g-card p{margin:0 0 10px;color:var(--text);line-height:1.6}
+.g-card ul{margin:0 0 12px;padding-left:20px}
+.g-card li{margin:5px 0;line-height:1.6}
+.g-card li::marker{color:var(--teal)}
+.g-steps{list-style:none;padding:0!important;margin:0 0 14px;display:grid;gap:8px}
+.g-steps li{display:flex;gap:12px;align-items:flex-start;background:var(--teal-tint);border-radius:9px;padding:11px 14px;margin:0}
+.g-steps b{color:var(--teal-d);white-space:nowrap}
+.g-card .notice{margin:14px 0}
+.g-card table{min-width:0}
+.g-card .table-wrap{border:1px solid var(--line);margin:6px 0 16px}
+.g-contact{background:var(--ink);color:#e6eef6;border-radius:var(--r);padding:18px 22px;line-height:1.6}
+.g-contact strong{color:#f3cd78}
+@media(max-width:560px){.g-card{padding:18px 16px}.g-steps li{flex-direction:column;gap:2px}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol>
+</defs></svg>
+<header class="topbar">
+ <div class="brand"><div class="logo">DIC</div><div><strong>DIC CONNECT</strong><small>QCI - internal staff of DIC</small></div></div>
+ <div class="top-actions"><button class="mobile-menu" onclick="toggleMobile()" aria-label="Open portal menu">☰ Menu</button></div>
+</header>
+<div class="layout">
+<aside>
+ <button class="nav-toggle" type="button" onclick="togglePortalMenu()" aria-expanded="true" aria-controls="nav"><span><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></span><span class="menu-word">PORTAL MENU</span><span class="chev">‹</span></button><div class="nav-label">NAVIGATION</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="home" onclick="showPage('home')" title="Dashboard"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="nav-text">Dashboard</span></button>
+  <button data-page="knowledge" onclick="showPage('knowledge')" title="Knowledge Base"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><span class="nav-text">Knowledge Base</span></button>
+  <button data-page="attendance" onclick="showPage('attendance')" title="Attendance Guidelines"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="nav-text">Attendance Guidelines</span></button>
+  <button data-page="library" onclick="showPage('library')" title="Document Library"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="nav-text">Document Library</span></button>
+  <button data-page="holidays" onclick="showPage('holidays')" title="Holiday Calendar"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="nav-text">Holiday Calendar</span></button>
+  <button data-page="forms" onclick="showPage('forms')" title="Forms & Downloads"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><span class="nav-text">Forms & Downloads</span></button>
+  <button data-page="district" onclick="showPage('district')" title="District Reporting"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nav-text">District Reporting</span></button>
+  <button data-page="history" onclick="showPage('history')" title="Version History"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg></span><span class="nav-text">Version History</span></button>
+ </nav>
+</aside>
+<main>
+<section class="page active" id="page-home">
+ <div class="welcome"><div><div class="eyebrow">INTERNAL TEAM PORTAL</div><h1>Welcome to DIC CONNECT</h1><p>Your shared workspace for team updates, attendance guidelines, documents, reporting resources and important information.</p></div><div class="welcome-mark" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></div></div>
+ <div class="section-head"><div><h2>Quick access</h2><p>Find the information you need.</p></div></div>
+ <div class="grid">
+  <div class="card quick" onclick="showPage('knowledge')"><div class="symbol"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3>Knowledge Base</h3><p>Presentations, schemes, policies and reference guides.</p></div>
+  <div class="card quick" onclick="showPage('attendance')"><div class="symbol"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Attendance Guidelines</h3><p>Rules, procedures and staff instructions.</p></div>
+  <div class="card quick" role="link" tabindex="0" aria-label="Open Circulars & Notifications" onclick="window.location.href='https://fabnick1107.github.io/Notice-board-for-DIC/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='https://fabnick1107.github.io/Notice-board-for-DIC/'}"><div class="symbol"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div><h3>Circulars & Notifications</h3><p>Latest circulars, news and team notifications.</p></div>
+  <div class="card quick" onclick="showPage('district')"><div class="symbol"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div><h3>District Reporting</h3><p>Monthly tracker and field visit reporting.</p></div>
+ </div>
+ <div class="section-head"><div><h2>News, meetings & team updates</h2><p>Automatically refreshed from the <a href="https://docs.google.com/document/d/e/2PACX-1vRIintTxqa6NoOSEwqY2ix0HBRsUrrwQksQqqzL1U--jusD2s6Zf7VWm6b924kE2E1XBBh3TtXP5enY/pub" target="_blank" rel="noopener noreferrer" style="color:var(--teal-d);font-weight:600">central Google Doc ↗</a>.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="update-status" id="updatesStatus">Connecting to live updates…</span><a class="btn secondary" href="https://docs.google.com/spreadsheets/d/1Abhwb_H_HnGkiDffxpLye0PwktoX0kT_EMBASa8EhBg/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" title="Circular &amp; notification section editor">Notice board sheet ↗</a></div></div>
+ <div class="updates-grid" id="liveUpdates"><div class="panel update-status">Live updates will appear here once the Google Apps Script endpoint is configured.</div></div>
+ <div class="section-head"><div><h2>Latest documents</h2><p>Reference documents and templates.</p></div><button class="btn secondary" onclick="showPage('library')">View library →</button></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>Document</th><th>Category</th><th>Published</th><th>Version</th><th>Status</th><th></th></tr></thead><tbody id="latestRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-library">
+ <div class="hero-small"><h1>Document Library</h1><p>Search and filter departmental documents. Replace sample records with approved documents.</p></div>
+ <div class="panel">
+  <div class="toolbar"><input class="field search" id="q" placeholder="Search title or reference number..." oninput="renderLibrary()"><select class="field" id="cat" onchange="renderLibrary()"><option value="">All categories</option><option>Attendance</option><option>Circular</option><option>Holiday Calendar</option><option>Forms & Templates</option><option>District Reporting</option></select><select class="field" id="year" onchange="renderLibrary()"><option value="">All years</option><option>2027</option><option>2026</option><option>2025</option></select><select class="field" id="status" onchange="renderLibrary()"><option value="">All statuses</option><option>Current</option><option>Archived</option></select><button class="btn secondary" onclick="clearFilters()">Clear filters</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Document</th><th>Category</th><th>Date</th><th>Version</th><th>Status</th><th>Action</th></tr></thead><tbody id="libraryRows"></tbody></table></div>
+  <p class="sub" id="resultCount"></p>
+ </div>
+</section>
+<section class="page" id="page-knowledge">
+ <div class="hero-small"><h1>Knowledge Base</h1><p>Quick access to presentations, scheme documents, policy resources and classification guides.</p></div>
+ <div class="notice">Select a resource below to open it directly from its Google Drive or official website location.</div>
+ <div class="section-head"><div><h2>Knowledge resources</h2><p>Reference material for the internal team.</p></div></div>
+ <div class="doc-grid" id="knowledgeCards"></div>
+</section>
+<section class="page" id="page-attendance">
+ <div class="hero-small"><h1>Attendance Guidelines</h1><p>Central location for attendance procedures, instructions and related documents.</p></div>
+ <div class="notice"><b>Minutes of the Meeting – 1st October 2026.</b> Review and Finalization of Leave, Office Timing and Attendance Regularization Procedures (Virtual Meeting, 09:00 PM; 66 Team Members and Shri Ashok Jain). All team members are required to follow these instructions with immediate effect and ensure strict compliance.</div>
+ <div class="g-wrap">
+  <article class="g-card">
+   <h2><span class="num">1</span>Leave Approval Process</h2>
+   <p>The following approval hierarchy shall be followed for all leave applications:</p>
+   <ul class="g-steps">
+    <li><b>Step 1:</b><span>Obtain approval from the concerned GM - DIC</span></li>
+    <li><b>Step 2:</b><span>Forward the leave request to the Team Lead along with the GM's in-principle approval</span></li>
+    <li><b>Step 3:</b><span>Apply for the approved leave through the PeopleStrong App</span></li>
+   </ul>
+   <h3>Planned Leave</h3>
+   <ul>
+    <li>All planned leave must be applied for at least 3 days in advance.</li>
+    <li>Team members are expected to plan their leave in advance and obtain the necessary approval before proceeding on leave.</li>
+    <li>Leave without prior approval may not be considered as approved leave.</li>
+   </ul>
+   <h3>Emergency Leave</h3>
+   <ul>
+    <li>In case of a medical emergency, or any other unavoidable situation, the concerned Line Manager must be informed at the earliest through official email as well as by phone.</li>
+    <li>The team member must also apply for the leave through the PeopleStrong App at the earliest possible opportunity.</li>
+   </ul>
+   <div class="notice"><b>Important:</b> Team Members should not avail leave merely because QCI has declared a holiday/leave if the respective client/department has not declared a corresponding holiday/leave. Team Members are required to follow the holiday/working-day schedule applicable to their respective client/office.</div>
+  </article>
+
+  <article class="g-card">
+   <h2><span class="num">2</span>Official Office Timing</h2>
+   <ul>
+    <li>The prescribed operational office hours are 10:30 AM to 06:10 PM</li>
+    <li>Where required, working hours may extend beyond 06:10 PM depending upon the workload and work requirements of the respective office.</li>
+   </ul>
+   <h3>Late Coming and Early Leaving</h3>
+   <ul>
+    <li>A maximum of 3 instances of Late Coming/Early Leaving shall be permitted, subject to the applicable attendance rules.</li>
+    <li>Late Coming: Arrival up to 11:00 AM shall be considered as late coming.</li>
+    <li>Early Leaving: Departure after 05:30 PM shall be considered as early leaving.</li>
+   </ul>
+   <div class="notice"><b>Important:</b> Any arrival after 11:00 AM or departure before 05:30 PM shall be treated as Half Day, unless the absence/early departure is covered by duly approved leave or prior permission.</div>
+   <p>Team members are therefore advised to strictly adhere to the prescribed office timings and avoid repeated late coming or early leaving.</p>
+  </article>
+
+  <article class="g-card">
+   <h2><span class="num">3</span>Attendance Regularization Process</h2>
+   <p>All team members are required to regularize their attendance strictly within the prescribed dates and time slots given below:</p>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Attendance Period</th><th>Regularization Date</th><th>Time</th></tr></thead>
+    <tbody>
+     <tr><td>26th to 10th</td><td>11th</td><td>10:00 AM – 01:00 PM</td></tr>
+     <tr><td>11th to 20th</td><td>21st</td><td>10:00 AM – 01:00 PM</td></tr>
+     <tr><td>21st to 25th</td><td>26th</td><td>10:00 AM – 01:00 PM</td></tr>
+    </tbody>
+   </table></div>
+   <h3>Attendance Regularization Guidelines</h3>
+   <ul>
+    <li>Attendance must be regularized slot-wise for the complete applicable period.</li>
+    <li>The first 5 days of the respective period should be regularized together in the first slot, and the next 5 days should be regularized together in the second slot, wherever applicable.</li>
+    <li>Team members should not regularize attendance on a day-to-day basis.</li>
+    <li>Team members are personally responsible for ensuring that their attendance is correctly recorded and regularized within the prescribed window.</li>
+   </ul>
+   <div class="notice"><b>Important:</b> All team members must complete their attendance regularization within the specified date and time window. Failure to do so may result in attendance discrepancies and may affect the attendance record accordingly.</div>
+  </article>
+
+  <article class="g-card">
+   <h2><span class="num">4</span>Compliance with Instructions</h2>
+   <ul>
+    <li>All team members are hereby advised to take note of the above procedures and ensure strict and consistent compliance with immediate effect.</li>
+    <li>Repeated non-compliance with the prescribed leave procedure, office timings, or attendance regularization requirements may be viewed seriously.</li>
+    <li>Team members are requested to plan their leave in advance, maintain punctuality, and ensure timely attendance regularization to avoid any administrative or attendance-related issues.</li>
+   </ul>
+  </article>
+
+  <div class="g-contact">For any clarification regarding the above procedures, employees may contact: <strong>Mr. Nishit Patel &amp; Mr. Yavnik Makwana</strong></div>
+ </div>
+</section>
+<section class="page" id="page-holidays">
+ <div class="hero-small"><h1>Holiday Calendar</h1><p>Year-wise holiday calendar and reference.</p></div><div class="notice">Holiday calendar for 2027. Open the PDF to view the complete document.</div><div class="doc-grid" id="holidayCards"></div>
+</section>
+<section class="page" id="page-forms">
+ <div class="hero-small"><h1>Forms & Downloads</h1><p>Approved templates and downloadable departmental formats.</p></div><div class="doc-grid" id="formCards"></div>
+</section>
+<section class="page" id="page-district">
+ <div class="hero-small"><h1>District Reporting</h1><p>Monthly district tracker and reporting resources for DIC teams.</p></div>
+ <div class="notice">The district tracker includes MSME desk assistance, field visit information and other tasks assigned by DIC. Use the linked master spreadsheet according to the access permissions set by its owner.</div>
+ <div class="panel doc-card" style="margin-bottom:16px;border-left:4px solid var(--teal)"><div class="pdf" style="background:var(--teal-tint);color:var(--teal-d)"><svg class="i" aria-hidden="true" style="width:20px;height:20px"><use href="#i-check"/></svg></div><div style="flex:1"><h3>Daily Tracker</h3><p>All team members should update their Daily Tracker link.</p><div class="actions"><a class="btn" href="https://docs.google.com/spreadsheets/d/1uWc1MY5TpwRd1Fz-XQ_9ipa_RPSKJFolKHH7i0R2UIw/edit?usp=sharing" target="_blank" rel="noopener">Open Daily Tracker</a></div></div></div>
+ <div class="doc-grid" id="districtCards"></div>
+</section>
+<section class="page" id="page-history">
+ <div class="hero-small"><h1>Document Version History</h1><p>Revision register for published documents.</p></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Document</th><th>Version</th><th>Effective date</th><th>Change description</th><th>Status</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+ <p class="sub" style="margin-top:12px">This register is a demonstration. For real version retention, use Google Drive's Manage versions feature and maintain an approved revision register.</p>
+</section>
+<footer class="footer"><span>DIC CONNECT · Internal team workspace</span></footer>
+</main>
+</div>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Document details</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+// Paste your deployed Google Apps Script Web App URL here (ends in /exec).
+const LIVE_UPDATES_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLWuBhHG8Is2milq0FuzFk1y8VFMtRs8oMltCdBQlHv4TO3pmQgtnEsDsZ6fmo4vM3/exec";
+const LIVE_REFRESH_MS = 3 * 60 * 1000;
+const seed=[
+{id:2,title:"Monthly Tracker Template by District Team",category:"District Reporting",date:"",version:"Template",status:"Current",ref:"Google Sheets / Excel",description:"District monthly reporting template with sections for MSME desk assistance, field visits and other tasks assigned by DIC.",url:"https://docs.google.com/spreadsheets/d/1ZDgpNGeTUAlothReJ2xJ0JfuuFM5SuPa/edit"},
+{id:3,title:"Leave Application Format",category:"Forms & Templates",date:"",version:"Template",status:"Current",ref:"DOCX / Google Doc",description:"Leave application format addressed to the General Manager, District Industries Centre, including leave period and reason.",url:"https://docs.google.com/document/d/1rg32m85EyOZBUxoSw_uqOFRzN7I0Kmnw/edit"},
+{id:4,title:"Minutes of Meeting – 1 October 2026",category:"Attendance",date:"2026-10-01",version:"1.0",status:"Current",ref:"PDF",description:"Minutes of Meeting dated 1 October 2026. The source PDF is linked below.",url:"https://drive.google.com/file/d/1wcWEu1r-7WqZ_VGg98u3INHp6sagh0Iu/view"},
+{id:6,title:"Holiday Calendar 2027",category:"Holiday Calendar",date:"",version:"2027",status:"Current",ref:"PDF",description:"General Holidays 2027 notification (5-page PDF).",url:"https://drive.google.com/file/d/1wFhHX49a1_RwRMI5U8tuqbXyj4PtZndh/view"},
+{id:5,title:"Field Visit Report Format",category:"Forms & Templates",date:"",version:"Template",status:"Current",ref:"DOCX / Google Doc",description:"Field visit reporting format with employee details, places visited, duration, purpose, meetings, outcomes and follow-up.",url:"https://docs.google.com/document/d/1zulelHmFYrNSTvft3oJK94zuU9CJVnRZ/edit"}
+]
+const knowledgeResources=[
+ {title:"Presentation to Hired Staff",type:"PowerPoint",url:"https://drive.google.com/file/d/1Sc-VVZMPTpAgXaMnqqcS1VkrS7FXYnMB/view?usp=drive_link"},
+ {title:"UDYAM Registration – A Complete Guide",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1BIlJwmEHTHXs07KtOob0GouNU4gm6WUt/edit?usp=drive_link&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"ZED Presentation",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1hgP5FWr8C44uy74HyTqsM6gZagBb8WOQ/edit?usp=sharing&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"GJ-6 – Short Term Management Training",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1DE7VlGi4H_H3iPzZyBF-Cmrfz08hIrJD/edit?usp=drive_link&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"ANRF Startups & MSMEs Presentation",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1Z9LZsRJ89pqzVBEEt22uOGXwtQFsQUvM/edit?usp=drive_link&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"CGTMSE Gujarat MSME Presentation",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1BTAOUggbAqWZV9e2ysGodc7Hd6EtWEuI/edit?usp=sharing&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"Scheme Booklet (English)",type:"PDF",url:"https://drive.google.com/file/d/1rL_uYf8UZt0h9JveGhPfEdSWu7_31Nvh/view?usp=drive_link"},
+ {title:"SIP RAMP Program – Gujarat",type:"PDF",url:"https://drive.google.com/file/d/1xd1GNboDmxNB7SIZDKeSJPwBagLPFghl/view?usp=drive_link"},
+ {title:"Gujarat Industrial Policy",type:"Official Website",url:"https://msmec.gujarat.gov.in/industrialpolicy_twenty"},
+ {title:"NIC Code for MSME Classification & Definition",type:"PDF",url:"https://drive.google.com/file/d/1aZ03ns_vttmvXglzXkXkm1YvOIvrGLqF/view?usp=drive_link"},
+ {title:"HSN Overview",type:"PowerPoint",url:"https://docs.google.com/presentation/d/1_RllrHbxkpirJy_I1ssTXxX81whpUjoR/edit?usp=drive_link&ouid=101197788559603106758&rtpof=true&sd=true"},
+ {title:"SAC Overview",type:"PowerPoint",url:"https://docs.google.com/presentation/d/12bOOZsjP0-bHb4Qmv9Zpdj5r6kiU93IR/edit?usp=drive_link&ouid=101197788559603106758&rtpof=true&sd=true"}
+];
+let docs=(JSON.parse(localStorage.getItem("dicDocs_v2")||"null")||seed).filter(d=>!String(d.title||"").toLowerCase().startsWith("knowledge base"));
+function save(){localStorage.setItem("dicDocs_v2",JSON.stringify(docs))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(d){return d?new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="library")renderLibrary();window.scrollTo(0,0);if(window.matchMedia("(max-width:900px)").matches)document.querySelector("aside").classList.remove("mobile-open");}
+function togglePortalMenu(){const a=document.querySelector("aside"),l=document.querySelector(".layout");if(window.matchMedia("(max-width:900px)").matches){a.classList.toggle("mobile-open");return;}a.classList.toggle("collapsed");l.classList.toggle("menu-collapsed");document.querySelector(".nav-toggle").setAttribute("aria-expanded",String(!a.classList.contains("collapsed")));}
+function toggleMobile(){document.querySelector("aside").classList.toggle("mobile-open");}
+function docRow(d){return `<tr><td><div class="doc-title"><div class="pdf">PDF</div><div><strong>${esc(d.title)}</strong><span class="sub">${esc(d.ref||"No reference number")}</span></div></div></td><td>${esc(d.category)}</td><td>${fmt(d.date)}</td><td>${esc(d.version)}</td><td><span class="pill ${d.status==="Archived"?"archive":""}">${esc(d.status)}</span></td><td><button class="btn secondary" onclick="viewDoc(${d.id})">View</button></td></tr>`}
+function renderHome(){document.getElementById("latestRows").innerHTML=[...docs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(docRow).join("")}
+function renderLibrary(){let q=(document.getElementById("q").value||"").toLowerCase(),c=document.getElementById("cat").value,y=document.getElementById("year").value,s=document.getElementById("status").value;let list=docs.filter(d=>(!q||(d.title+" "+d.ref).toLowerCase().includes(q))&&(!c||d.category===c)&&(!y||d.date.startsWith(y))&&(!s||d.status===s)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById("libraryRows").innerHTML=list.map(docRow).join("")||'<tr><td colspan="6">No documents match your filters.</td></tr>';document.getElementById("resultCount").textContent=list.length+" document(s) found"}
+function clearFilters(){["q","cat","year","status"].forEach(id=>document.getElementById(id).value="");renderLibrary()}
+function card(d){return `<div class="panel doc-card"><div class="pdf">PDF</div><div style="flex:1"><h3>${esc(d.title)}</h3><p>${esc(d.description||"Departmental document")}<br>${esc(d.category)} · ${fmt(d.date)} · v${esc(d.version)}</p><div class="actions"><button class="btn secondary" onclick="viewDoc(${d.id})">View document</button></div></div></div>`}
+function renderKnowledge(){document.getElementById("knowledgeCards").innerHTML=knowledgeResources.map(r=>`<div class="panel doc-card"><div class="pdf ${r.type==="PDF"?"":r.type==="Official Website"?"t-web":"t-ppt"}">${r.type==="PDF"?"PDF":r.type==="Official Website"?"WEB":"PPT"}</div><div style="flex:1"><h3>${esc(r.title)}</h3><p>${esc(r.type)} · Knowledge Base resource</p><div class="actions"><a class="btn secondary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">Open resource ↗</a></div></div></div>`).join("")}
+function renderCards(){document.getElementById("holidayCards").innerHTML=docs.filter(d=>d.category==="Holiday Calendar").map(card).join("")||"<p>No holiday documents added yet.</p>";document.getElementById("formCards").innerHTML=docs.filter(d=>d.category==="Forms & Templates").map(card).join("")||"<p>No forms added yet.</p>";document.getElementById("districtCards").innerHTML=docs.filter(d=>d.category==="District Reporting").map(card).join("")||"<p>No district reporting resources added yet.</p>";document.getElementById("historyRows").innerHTML=docs.map(d=>`<tr><td>${esc(d.title)}</td><td>${esc(d.version)}</td><td>${fmt(d.date)}</td><td>${esc(d.description||"Record created")}</td><td>${esc(d.status)}</td></tr>`).join("")}
+function viewDoc(id){let d=docs.find(x=>x.id===id);document.getElementById("modalTitle").textContent=d.title;document.getElementById("modalBody").innerHTML=`<p>${esc(d.description||"")}</p><p><b>Category:</b> ${esc(d.category)}<br><b>Reference:</b> ${esc(d.ref||"—")}<br><b>Publication date:</b> ${fmt(d.date)}<br><b>Version:</b> ${esc(d.version)}<br><b>Status:</b> ${esc(d.status)}</p>${d.url?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Open PDF</a>`:'<div class="notice">No PDF link has been configured for this demonstration record. An administrator should add the approved Google Drive link.</div>'}`;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3200)}
+
+function renderLiveUpdates(items){
+ const host=document.getElementById("liveUpdates"),status=document.getElementById("updatesStatus");
+ if(!Array.isArray(items)||!items.length){host.innerHTML='<div class="panel update-status">No current updates have been published.</div>';status.textContent="Updated from Google Docs";return;}
+ host.innerHTML=items.map(item=>`<article class="update-card"><div class="update-meta">${esc(item.category||"UPDATE")}${item.date?" · "+esc(item.date):""}</div><h3>${esc(item.title||"Update")}</h3><p>${esc(item.description||"")}</p>${item.url?`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open link ↗</a>`:""}</article>`).join("");
+ status.textContent="Last refreshed: "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+}
+function loadLiveUpdates(){
+ if(!LIVE_UPDATES_ENDPOINT||LIVE_UPDATES_ENDPOINT.includes("PASTE_YOUR_")){document.getElementById("updatesStatus").textContent="Google Doc connection not configured";return;}
+ const cb="dicUpdatesCallback";
+ window[cb]=function(payload){try{renderLiveUpdates(payload.items||[]);}catch(e){document.getElementById("updatesStatus").textContent="Could not display updates";}finally{delete window[cb];}};
+ const old=document.getElementById("dic-live-script");if(old)old.remove();
+ const script=document.createElement("script");script.id="dic-live-script";script.src=LIVE_UPDATES_ENDPOINT+ (LIVE_UPDATES_ENDPOINT.includes("?")?"&":"?")+"callback="+cb+"&t="+Date.now();script.onerror=()=>{document.getElementById("updatesStatus").textContent="Unable to load updates — check Apps Script deployment and sharing";};document.body.appendChild(script);
+}
+function renderAll(){renderHome();renderLibrary();renderCards();renderKnowledge()}
+renderAll();
+loadLiveUpdates();
+setInterval(loadLiveUpdates,LIVE_REFRESH_MS);
+</script>
+<script>
+document.querySelectorAll(".quick").forEach(function(c){
+ if(!c.hasAttribute("tabindex")){c.setAttribute("tabindex","0");c.setAttribute("role","button");
+  c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click();}});}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+</script>
+</body></html>
